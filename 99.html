@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+  <h1>99:人間</h1>
+    <div class = "chat">
+<br>
+………。<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<img src="img/still_66.webp" alt="スカイダイビング" width="1600" height="900">
+伸ばした手は空を切って、そのまま大地に向けて落ちていった。<br>
+<br>
+怖い、<br>
+怖い怖い、<br>
+怖い怖い怖い！死にたくない！まだ生きていたい！<br>
+これが、星？落ちる恐怖に耐えることが、星！？<br>
+星が、こんな惨めに落ちることなんて許されない！<br>
+誰にも知られず、無様に体を地面に打ち付けて、惨めに死ぬだけじゃないか！！<br>
+<br>
+<br>
+<br>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+<details>
+  <summary><<こんな終わり方はいやだ！！>></summary>
+<br>
+<br>
+<br>
+<span style = "color: #1e1e24;">――その願い聞き受けたり――</span><br>
+<br>
+<img src="img/still_67.webp" alt="パラシュートが開く" width="1600" height="900">
+<br>
+いつの間にか、装着した記憶のないパラシュートが、<br>
+ぱっと開いて、あたしの体はゆっくり落下していった。<br>
+<br>
+<br>
+<br>
+ああ、<br>
+星のように輝かしく燃え落ち、光り、散る、チャンスだったじゃないか。<br>
+奪われた友達を救う力もなかったじゃないか。<br>
+あたしはただ、ここにいた。<br>
+流れ星であることが出来たのは、あの子のおかげだった。<br>
+<br>
+あの子のように、魔法も使えない。願いも叶えられない。<br>
+今のあたしは、どうしようもなく人間だった。<br>
+<br>
+<br>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+<a href="100.html">エピローグへ</a></li>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+</div>
+  </details>
+
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+  <script>
+const from = [255, 255, 255];     // 最初の背景色（#1e1e24）
+const to   = [30, 30, 36];  // 最後の背景色（白）
+
+function update() {
+  const max = document.documentElement.scrollHeight - innerHeight;  // スクロールできる量
+  const p = max > 0 ? Math.min(scrollY / max, 1) : 0;               // 0（一番上）〜1（一番下）
+  const c = from.map((f, i) => Math.round(f + (to[i] - f) * p));
+  document.body.style.backgroundColor = `rgb(${c})`;
+  document.body.style.color = p > 0.5 ? "#e8e6e3" : "#1e1e24";      // 文字色も切り替える
+}
+addEventListener("scroll", update, { passive: true });
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+  <h1>11:出会い</h1>
+  <img src="img/still_17.webp" alt="不思議な人" width="1600" height="900"><br><br>
+いつの間にか、後ろに"なにか"がいた。<br>
+  <div class = "chat">
+<p id="kaiwa1" class="navi right">★</p>
+<script>
+document.getElementById("kaiwa1").addEventListener("copy", e => {
+  e.clipboardData.setData("text/plain", "プラネット「28」じゃ、ない……。あなたは……なに？");
+  e.preventDefault();
+});
+</script>
+<p class="yoru">えっ！あ、あの、違うの！<br>
+急にね、落っこちてきたから、気になって……ね！</p>
+
+<p id="kaiwa2" class="navi right">★</p>
+<script>
+document.getElementById("kaiwa2").addEventListener("copy", e => {
+  e.clipboardData.setData("text/plain", "落ち着いて、大丈夫よ。あなたのことを教えてくれる？");
+  e.preventDefault();
+});
+</script>
+<p class="yoru">ごめんなさい！！<br>
+何も盗ったりしてないから！</p>
+
+<p id="kaiwa3" class="navi right">★</p>
+<script>
+document.getElementById("kaiwa3").addEventListener("copy", e => {
+  e.clipboardData.setData("text/plain", "意思疎通が……ちょっと待ってね……。");
+  e.preventDefault();
+});
+</script>
+
+<p class="yoru">……。</p>
+</div>
+
+  <img src="img/still_18.webp" alt="イヤホン？を渡される" width="1600" height="900">
+
+<div class = "chat">
+<p class="yoru">え？</p>
+<br>
+その子がくれたのは、イヤホンぐらいのサイズの……機械？だった。<br>
+ええっ、これ、爆弾とかじゃないよね？<br>
+……どうしよう？<br>
+</div>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+  <ul class="choices">
+    <li><a href="12.html">耳につける</a></li>
+    <li><a href="13.html">食べてみる</a></li>
+    <li><a href="14.html">投げてみる</a></li>
+  </ul>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+</body>
+</html>

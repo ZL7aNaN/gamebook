@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+  <h1>44:赤い星</h1>
+    <div class = "chat">
+<p class="yoru">なにしてるの？</p>
+<p class="redstar right">星を数えてるんだ。今日はなんか変な空だから。</p>
+<p class="navi">あ、あれは……。あなた、その歯車どこで拾ったのかしら？</p>
+<p class="redstar right">おい！あげないぞ。こっちが先に見つけたんだ！</p>
+<p class="yoru">お願い～、それね、この子のものなんだ。<br>
+ロケット落ちたの知ってるでしょ？その機械のパーツなの！</p>
+<p class="redstar right">なんだよ～、持ち主がいたのか。<br>
+じゃあ星を数えるのを手伝ってくれよ。そしたら返してやる。</p>
+<p class="redstar right">赤い星を数えてくれ。<br>
+ああ、星は10秒おきに瞬間移動したかのように変わるからな。<br>
+数え終わったら教えてくれ。</p>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+  <ul class="choices">
+    <li><a href="45.html">星を見に行く</a></li>
+  </ul>
+  <br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+<form id="answer-form">
+  <input type="text" id="answer" placeholder="赤い星の数は？(半角数字)" autocomplete="off">
+  <button type="submit">答えはこれ！</button>
+</form>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+<script>
+document.getElementById("answer-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const word = document.getElementById("answer").value
+    .normalize("NFKC")             // 全角英数字を半角
+    .trim()                        // 前後の空白を削除
+    .toLowerCase();                // 大文字を小文字
+  if (!/^[a-z0-9-]+$/.test(word)) {  // 英小文字・数字・ハイフン以外は404へ
+    location.href = "404.html";
+    return;
+  }
+  location.href = word + "/46.html";      // 指定アドレスへ移動
+});
+</script>
+
+
+</body>
+</html>

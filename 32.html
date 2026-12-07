@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+
+  <h1>32:落下</h1>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+気がつくと、あたしは不思議な空間にいた。<br>
+<br>
+<img src="img/line_b.webp" alt="line" width="1499" height="141">
+<br>
+  <ul class="choices">
+    <li><a href="33.html">歩く</a></li>
+  </ul>
+  <script>
+const from = [30, 30, 36];     // 最初の背景色（#1e1e24）
+const to   = [255, 255, 255];  // 最後の背景色（白）
+
+function update() {
+  const max = document.documentElement.scrollHeight - innerHeight;  // スクロールできる量
+  const p = max > 0 ? Math.min(scrollY / max, 1) : 0;               // 0（一番上）〜1（一番下）
+  const c = from.map((f, i) => Math.round(f + (to[i] - f) * p));
+  document.body.style.backgroundColor = `rgb(${c})`;
+  document.body.style.color = p > 0.5 ? "#1e1e24" : "#e8e6e3";      // 文字色も切り替える
+}
+addEventListener("scroll", update, { passive: true });
+update();
+</script>
+<br>
+<img src="img/line_b.webp" alt="line" width="1499" height="141">
+<br>
+</body>
+</html>

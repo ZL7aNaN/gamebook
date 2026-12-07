@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+  <h1>47:どこまで</h1>
+<div class = "chat">
+  <img src="img/still_28.webp" alt="高いところからの景色" width="1600" height="900">
+ナヴィアちゃんと、高い高い塔に登った。<br>
+街でいちばん高い塔！街も空もすごくよく見える場所！<br>
+  
+<p class="yoru">ここからだと街がよく見えるね！</p>
+<p class="navi">ヨルジェの住んでいる街は、どんな場所なの？</p>
+<p class="yoru">うんとねー……親切な人ばっかりだよ！<br>
+変な人もいるけど……悪い人じゃないはず！</p>
+<p class="navi">きっと、これから出会う人たちも、<br>
+みんな優しい人なんでしょうね。</p>
+<br>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+<br>
+<p class="yoru">（ここであったことを思い出そう）</p>
+</div>
+ここで得た"答え"をつなげよう！<br>
+【鍵をなくしてしまった人】-【星を数えていた人】<br>
+<br>
+<form id="answer-form">
+  <input type="text" id="answer" placeholder="例:yoru-1(半角英数字)" autocomplete="off">
+  <button type="submit">答えはこれ！</button>
+</form>
+
+<script>
+document.getElementById("answer-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const word = document.getElementById("answer").value
+    .normalize("NFKC")             // 全角英数字を半角
+    .trim()                        // 前後の空白を削除
+    .toLowerCase();                // 大文字を小文字
+  if (!/^[a-z0-9-]+$/.test(word)) {  // 英小文字・数字・ハイフン以外は404へ
+    location.href = "404.html";
+    return;
+  }
+  location.href = word + "/answer.html";      // 指定アドレスへ移動
+});
+</script>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+</body>
+</html>

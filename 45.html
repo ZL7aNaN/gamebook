@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+  <h1>45:空</h1>
+  
+  <div id="sky"></div>
+<script>
+const counts = { red: 3, white: 5, yellow: 2 };   // 星の色と数
+const sky = document.getElementById("sky");
+const stars = [];
+
+for (const color in counts) {
+  for (let i = 0; i < counts[color]; i++) {
+    const s = document.createElement("div");
+    s.className = "star " + color;
+    sky.appendChild(s);
+    stars.push(s);
+  }
+}
+
+function moveStars() {
+  for (const s of stars) {
+    s.style.left = (5 + Math.random() * 90) + "%";  // 端に寄りすぎないよう5〜95%
+    s.style.top  = (5 + Math.random() * 90) + "%";
+  }
+}
+moveStars();
+setInterval(moveStars, 10000);   // 10秒ごと
+</script>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+  <ul class="choices">
+    <li><a href="44.html">戻る</a></li>
+  </ul>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+</body>
+</html>

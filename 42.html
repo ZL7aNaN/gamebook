@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+  <h1>42:鍵</h1>
+    <div class = "chat">
+   <p class="npc00 right">困ったな～……。</p>
+   <p class="navi">お兄さん、何を悩んでいるの？</p>
+   <p class="npc00 right">いや、この店に入る"鍵"を忘れて……。</p>
+   <p class="yoru">閉め出されちゃったの？</p>
+   <p class="npc00 right">ああいや、物理的な鍵じゃなくてね。<br>
+   ここは合言葉でしか入れないんだよ。<br>
+   なんだっけな……たしか、"Parts"……、<br>
+   違うな……"Policy"……、<br>
+   <br>
+   ああっ！"P"で始まるのは覚えてるのに！</p>
+   
+   <p class="yoru">お兄さん、この張り紙って関係ある？</p>
+  <img src="img/still_10.webp" alt="ヒント？" width="1600" height="900">
+   <p class="npc00 right">ああ！それが鍵だ！<br>
+   ……えーっと、なんだこれ？<br>
+   やばい！ど忘れしちまった！なあ、一緒に考えてくれないか？</p>
+   </div>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+<form id="answer-form">
+  <input type="text" id="answer" placeholder="鍵の名前は？(半角英数字)" autocomplete="off">
+  <button type="submit">答えはこれ！</button>
+</form>
+<br>
+<img src="img/line.webp" alt="line" width="1499" height="141">
+<br>
+<script>
+document.getElementById("answer-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const word = document.getElementById("answer").value
+    .normalize("NFKC")             // 全角英数字を半角
+    .trim()                        // 前後の空白を削除
+    .toLowerCase();                // 大文字を小文字
+  if (!/^[a-z0-9-]+$/.test(word)) {  // 英小文字・数字・ハイフン以外は404へ
+    location.href = "404.html";
+    return;
+  }
+  location.href = word + "/index.html";      // 指定アドレスへ移動
+});
+</script>
+
+</body>
+</html>

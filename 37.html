@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダイオー・ヨルジェ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="white">
+<details class="menu">
+  <summary aria-label="メニュー">☰</summary>
+  <nav>
+    <a href="/gamebook/index.html">トップページ</a>
+    <a href="/gamebook/hint.html" target="_blank">謎解きのヒント</a>
+  </nav>
+</details>
+  <h1>37:落下</h1>
+<div id="field">
+<script>
+const COUNT = 100;            // ボタンの数
+const NEXT  = "38.html";   // あたりの移動先
+const field = document.getElementById("field");
+const hit = Math.floor(Math.random() * COUNT);   // あたりの番号を決める
+const placed = [];
+
+for (let i = 0; i < COUNT; i++) {
+  // 他のボタンと重ならない位置を探す（最大100回まで試す）
+  let x, y, tries = 0;
+  do {
+    x = 5 + Math.random() * 90;
+    y = 5 + Math.random() * 90;
+    tries++;
+ } while (placed.some(p => Math.abs(p[0] - x) < 14 && Math.abs(p[1] - y) < 8) && tries < 100);
+  placed.push([x, y]);
+
+  const b = document.createElement("button");
+  b.className = "btn";
+  b.style.left = x + "%";
+  b.style.top  = y + "%";
+  b.textContent = (i === hit) ? "進む" : "止まる";
+  b.addEventListener("click", () => {
+    if (i === hit) location.href = NEXT;   // あたり → 次のページへ
+    else b.classList.add("miss");          // ハズレ → 消える
+  });
+  field.appendChild(b);
+}
+</script>
+</div>
+</body>
+</html>
